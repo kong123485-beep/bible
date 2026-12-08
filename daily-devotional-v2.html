@@ -1,0 +1,700 @@
+<!DOCTYPE html>
+<html lang="zh-Hant">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>每日靈修｜聖書協会共同訳 50選（附N3文法解析）</title>
+<style>
+  :root {
+    --bg: #f7f5f0;
+    --card: #ffffff;
+    --text-main: #2c2a29;
+    --text-sub: #6b6661;
+    --accent: #7c6348;
+    --accent-light: #efeae2;
+    --border: #e5dfd5;
+    --grammar-bg: #f9f7f3;
+  }
+  * { box-sizing: border-box; margin: 0; padding: 0; }
+  body {
+    font-family: "Noto Serif TC", "Hiragino Mincho ProN", "Yu Mincho", Georgia, serif;
+    background-color: var(--bg);
+    color: var(--text-main);
+    line-height: 1.8;
+    padding: 20px;
+    display: flex;
+    justify-content: center;
+    min-height: 100vh;
+  }
+  .container {
+    max-width: 700px;
+    width: 100%;
+    margin: auto;
+  }
+  header {
+    text-align: center;
+    margin-bottom: 24px;
+  }
+  header h1 {
+    font-size: 1.5rem;
+    color: var(--accent);
+    letter-spacing: 0.1em;
+    font-weight: 600;
+  }
+  .date-badge {
+    display: inline-block;
+    margin-top: 6px;
+    font-size: 0.85rem;
+    color: var(--text-sub);
+    font-family: sans-serif;
+  }
+  .controls {
+    display: flex;
+    flex-wrap: wrap;
+    gap: 8px;
+    justify-content: center;
+    margin-bottom: 20px;
+  }
+  select, button {
+    font-family: sans-serif;
+    font-size: 0.9rem;
+    padding: 8px 14px;
+    border-radius: 20px;
+    border: 1px solid var(--border);
+    background: var(--card);
+    color: var(--text-main);
+    cursor: pointer;
+    transition: all 0.2s;
+  }
+  button:hover, select:hover {
+    border-color: var(--accent);
+    background: var(--accent-light);
+  }
+  button.primary {
+    background: var(--accent);
+    color: #fff;
+    border-color: var(--accent);
+  }
+  button.primary:hover {
+    opacity: 0.9;
+  }
+  .card {
+    background: var(--card);
+    border-radius: 16px;
+    padding: 36px 32px;
+    box-shadow: 0 8px 24px rgba(44, 42, 41, 0.06);
+    border: 1px solid var(--border);
+    position: relative;
+  }
+  .category-tag {
+    display: inline-block;
+    font-family: sans-serif;
+    font-size: 0.75rem;
+    background: var(--accent-light);
+    color: var(--accent);
+    padding: 4px 12px;
+    border-radius: 12px;
+    margin-bottom: 20px;
+    letter-spacing: 0.05em;
+  }
+  .jp-verse {
+    font-size: 1.35rem;
+    font-weight: 600;
+    margin-bottom: 12px;
+    color: #1a1918;
+    letter-spacing: 0.04em;
+  }
+  .jp-ref {
+    font-size: 0.9rem;
+    color: var(--accent);
+    margin-bottom: 20px;
+    font-weight: 500;
+  }
+  .divider {
+    height: 1px;
+    background: var(--border);
+    margin: 20px 0;
+  }
+  .zh-verse {
+    font-size: 1.1rem;
+    color: var(--text-sub);
+    margin-bottom: 8px;
+  }
+  .zh-ref {
+    font-size: 0.85rem;
+    color: #8c8680;
+    font-family: sans-serif;
+  }
+  .grammar-section {
+    margin-top: 22px;
+    background: var(--grammar-bg);
+    border-left: 3px solid var(--accent);
+    border-radius: 0 10px 10px 0;
+    padding: 16px 20px;
+    font-family: sans-serif;
+  }
+  .grammar-header {
+    display: flex;
+    justify-content: space-between;
+    align-items: center;
+    margin-bottom: 10px;
+  }
+  .grammar-title {
+    font-size: 0.85rem;
+    font-weight: 700;
+    color: var(--accent);
+    letter-spacing: 0.05em;
+  }
+  .grammar-item {
+    margin-bottom: 10px;
+    font-size: 0.92rem;
+    line-height: 1.6;
+  }
+  .grammar-item:last-child {
+    margin-bottom: 0;
+  }
+  .grammar-point {
+    font-weight: 700;
+    color: #1a1918;
+    background: var(--accent-light);
+    padding: 2px 8px;
+    border-radius: 6px;
+    margin-right: 6px;
+    font-size: 0.88rem;
+  }
+  .card-actions {
+    display: flex;
+    justify-content: space-between;
+    align-items: center;
+    margin-top: 28px;
+    padding-top: 16px;
+    border-top: 1px dashed var(--border);
+  }
+  .counter {
+    font-family: sans-serif;
+    font-size: 0.85rem;
+    color: var(--text-sub);
+  }
+  .journal-box {
+    margin-top: 24px;
+    background: var(--card);
+    border-radius: 16px;
+    padding: 24px 32px;
+    border: 1px solid var(--border);
+  }
+  .journal-box h2 {
+    font-size: 1rem;
+    color: var(--accent);
+    margin-bottom: 12px;
+    font-family: sans-serif;
+    display: flex;
+    justify-content: space-between;
+    align-items: center;
+  }
+  .save-status {
+    font-size: 0.75rem;
+    color: #5b8c5a;
+    font-weight: normal;
+  }
+  textarea {
+    width: 100%;
+    height: 110px;
+    border: 1px solid var(--border);
+    border-radius: 8px;
+    padding: 12px;
+    font-family: sans-serif;
+    font-size: 0.95rem;
+    line-height: 1.6;
+    resize: vertical;
+    background: #fcfbf9;
+    color: var(--text-main);
+  }
+  textarea:focus {
+    outline: none;
+    border-color: var(--accent);
+    background: #fff;
+  }
+  .hidden { display: none; }
+  @media (max-width: 500px) {
+    .card, .journal-box { padding: 24px 20px; }
+    .jp-verse { font-size: 1.2rem; }
+  }
+</style>
+</head>
+<body>
+
+<div class="container">
+  <header>
+    <h1>每日靈修｜聖書協会共同訳</h1>
+    <div class="date-badge" id="todayDate"></div>
+  </header>
+
+  <div class="controls">
+    <select id="categoryFilter" onchange="filterVerses()">
+      <option value="all">全部主題 (50句)</option>
+      <option value="愛與恩典">一、愛與恩典</option>
+      <option value="安慰與平安">二、安慰與平安</option>
+      <option value="信心與盼望">三、信心與盼望</option>
+      <option value="智慧與人生指引">四、智慧與人生指引</option>
+      <option value="喜樂、感恩與祝福">五、喜樂、感恩與祝福</option>
+    </select>
+    <button onclick="setTodayVerse()">今日金句</button>
+    <button class="primary" onclick="randomVerse()">隨機抽取</button>
+    <button onclick="toggleGrammar()" id="grammarToggleBtn">隱藏文法</button>
+  </div>
+
+  <div class="card">
+    <div class="category-tag" id="catTag"></div>
+    <div class="jp-verse" id="jpText"></div>
+    <div class="jp-ref" id="jpRef"></div>
+    <div class="divider"></div>
+    <div class="zh-verse" id="zhText"></div>
+    <div class="zh-ref" id="zhRef"></div>
+
+    <div class="grammar-section" id="grammarBox">
+      <div class="grammar-header">
+        <span class="grammar-title">📖 JLPT N3 關鍵文法・語彙解析</span>
+      </div>
+      <div id="grammarContent"></div>
+    </div>
+
+    <div class="card-actions">
+      <div>
+        <button onclick="prevVerse()">← 上一節</button>
+        <button onclick="nextVerse()">下一節 →</button>
+      </div>
+      <span class="counter" id="counter"></span>
+      <button onclick="copyVerse()" id="copyBtn">複製經文</button>
+    </div>
+  </div>
+
+  <div class="journal-box">
+    <h2>
+      <span>默想與禱告筆記</span>
+      <span class="save-status" id="saveStatus">自動儲存於本機</span>
+    </h2>
+    <textarea id="noteInput" placeholder="寫下今日神對你說的話、感動或禱告事項……" oninput="saveNote()"></textarea>
+  </div>
+</div>
+
+<script>
+const verses = [
+  { cat: "愛與恩典", jpRef: "ヨハネによる福音書 3章16節", jp: "神は、その独り子をお与えになったほどに、世を愛された。", zhRef: "約翰福音 3:16", zh: "神愛世人，甚至將他的獨生子賜給他們。",
+    grammar: [
+      { pt: "〜ほどに", desc: "（程度）到達……的地步、甚至……。表示前面動作或狀態的程度極深。" },
+      { pt: "お＋動詞ます形＋になる", desc: "（尊敬語）「お与えになった」為「与える（賜予）」的尊他語過去式。" }
+    ]
+  },
+  { cat: "愛與恩典", jpRef: "コリントの信徒への手紙一 13章4節", jp: "愛は忍耐強い。愛は情け深い。ねたまない。愛は自慢せず、高ぶらない。", zhRef: "哥林多前書 13:4", zh: "愛是恆久忍耐，又有恩慈；愛是不嫉妒，愛是不自誇，不張狂。",
+    grammar: [
+      { pt: "動詞ない形＋ず（に）", desc: "（書面否定中止）不做……而……。「自慢せず」＝「自慢しないで」，為 N3 常見書面語。" },
+      { pt: "〜強い / 〜深い", desc: "（複合形容詞）「忍耐強い」指有耐心；「情け深い」指慈悲、仁慈。" }
+    ]
+  },
+  { cat: "愛與恩典", jpRef: "コリントの信徒への手紙一 13章13節", jp: "それゆえ、信仰と、希望と、愛、この三つは、いつまでも残る。その中で最も大いなるものは、愛である。", zhRef: "哥林多前書 13:13", zh: "如今常存的有信，有望，有愛這三樣，其中最大的是愛。",
+    grammar: [
+      { pt: "それゆえ（に）", desc: "（接續詞・書面）因此、所以。比「だから」更莊重。" },
+      { pt: "〜である", desc: "（斷定助動詞）「だ」的書面語・文章體，常見於聖經與論文。" }
+    ]
+  },
+  { cat: "愛與恩典", jpRef: "ヨハネの手紙一 4章8節", jp: "愛さない者は神を知らない。神は愛だからである。", zhRef: "約翰一書 4:8", zh: "沒有愛心的，就不認識神，因為神就是愛。",
+    grammar: [
+      { pt: "〜者（もの）", desc: "（名詞）指「……的人」，比「人」更具抽象或泛指的書面語氣。" },
+      { pt: "〜からである", desc: "（說明原因）之所以……是因為……。用於向讀者解釋前句理由。" }
+    ]
+  },
+  { cat: "愛與恩典", jpRef: "ヨハネの手紙一 4章19節", jp: "私たちが愛するのは、神がまず私たちを愛してくださったからである。", zhRef: "約翰一書 4:19", zh: "我們愛，因為神先愛我們。",
+    grammar: [
+      { pt: "〜のは〜からだ", desc: "（強調原因）之所以……是因為……。「の」將前面子句名詞化作主語。" },
+      { pt: "〜てくださる", desc: "（授受表現）「〜てくれる」的尊敬語，表示尊長（神）為我們做某事。" }
+    ]
+  },
+  { cat: "愛與恩典", jpRef: "ペトロの手紙一 4章8節", jp: "何よりもまず、心を込めて愛し合いなさい。愛は多くの罪を覆うからです。", zhRef: "彼得前書 4:8", zh: "最要緊的是彼此切實相愛，因為愛能遮掩許多的罪。",
+    grammar: [
+      { pt: "何よりも", desc: "（副詞）比什麼都……、最要緊的是……。" },
+      { pt: "〜を込めて", desc: "（慣用）傾注……、全心全意地……。「心を込めて」意為「誠心誠意地」。" },
+      { pt: "動詞ます形＋合う", desc: "（複合動詞）互相……。「愛し合う」即「彼此相愛」。" }
+    ]
+  },
+  { cat: "愛與恩典", jpRef: "マタイによる福音書 22章39節", jp: "隣人を自分のように愛しなさい。", zhRef: "馬太福音 22:39", zh: "要愛人如己。",
+    grammar: [
+      { pt: "〜のように", desc: "（比況・樣態）像……一樣。「自分のように」意為「如同愛自己一般」。" },
+      { pt: "動詞ます形＋なさい", desc: "（命令・教導）請……、要……（長輩對晚輩或神對人的教誨語氣）。" }
+    ]
+  },
+  { cat: "愛與恩典", jpRef: "ローマの信徒への手紙 8章38-39節", jp: "死も、命も、……私たちの主キリスト・イエスにある神の愛から、私たちを引き離すことはできないのです。", zhRef: "羅馬書 8:38-39", zh: "無論是死，是生……都不能叫我們與神的愛隔絕；這愛是在我們的主基督耶穌裡的。",
+    grammar: [
+      { pt: "〜にある", desc: "（存在・歸屬）存在於……之中、在……裡（抽象存在）。" },
+      { pt: "〜のです", desc: "（說明・強調）向聽者強調某種確信的事實。" }
+    ]
+  },
+  { cat: "愛與恩典", jpRef: "エフェソの信徒への手紙 2章8節", jp: "実に、あなたがたは恵みにより、信仰によって救われたのです。", zhRef: "以弗所書 2:8", zh: "你們得救是本乎恩，也因著信。",
+    grammar: [
+      { pt: "〜により / 〜によって", desc: "（手段・原因）憑藉著……、因著……。「により」為「によって」的書面中止形。" },
+      { pt: "救われる（被動形）", desc: "「救う（拯救）」的被動形，意為「被拯救、得救」。" }
+    ]
+  },
+  { cat: "愛與恩典", jpRef: "コリントの信徒への手紙二 12章9節", jp: "私の恵みはあなたに十分である。力は弱さの中でこそ十分に発揮されるのだ。", zhRef: "哥林多後書 12:9", zh: "我的恩典夠你用的，因為我的能力是在人的軟弱上顯得完全。",
+    grammar: [
+      { pt: "〜でこそ", desc: "（強調條件）正是在……之中才……。加強前面場所或狀態的語氣。" },
+      { pt: "い形容詞去い＋さ", desc: "（名詞化）「弱い」→「弱さ（軟弱）」，將形容詞轉為抽象名詞。" }
+    ]
+  },
+
+  { cat: "安慰與平安", jpRef: "マタイによる福音書 11章28節", jp: "疲れた者、重荷を負う者は、誰でも私のもとに来なさい。休ませてあげよう。", zhRef: "馬太福音 11:28", zh: "凡勞苦擔重擔的人可以到我這裡來，我就使你們得安息。",
+    grammar: [
+      { pt: "疑問詞＋でも", desc: "（全面肯定）「誰でも」＝無論是誰、任何人。" },
+      { pt: "使役形＋てあげる", desc: "「休む」→使役「休ませる」＋「てあげる」，意為「讓你們休息」。" },
+      { pt: "動詞意向形（〜よう）", desc: "「あげる」→「あげよう」，表示說話者的意志或承諾（我來讓你們……）。" }
+    ]
+  },
+  { cat: "安慰與平安", jpRef: "詩編 23編1節", jp: "主は私の羊飼い／私には何も欠けることがない。", zhRef: "詩篇 23:1", zh: "耶和華是我的牧者，我必不致缺乏。",
+    grammar: [
+      { pt: "何も＋否定", desc: "（全面否定）什麼都不……。搭配自動詞「欠ける（缺乏）」意為「一無所缺」。" },
+      { pt: "〜ことがある / ない", desc: "（狀態・情況）存在/不存在……的情況。" }
+    ]
+  },
+  { cat: "安慰與平安", jpRef: "詩編 23編4節", jp: "たとえ死の陰の谷を歩むとも／私は災いを恐れない。あなたが私と共におられるから。", zhRef: "詩篇 23:4", zh: "我雖然行過死蔭的幽谷，也不怕遭害，因為你與我同在。",
+    grammar: [
+      { pt: "たとえ〜とも / ても", desc: "（讓步假設）即使……也……、縱然……也……。「とも」為古雅書面語。" },
+      { pt: "おられる", desc: "（尊敬語）「いる（在）」的尊他語「おる」的尊敬形，表示神同在。" }
+    ]
+  },
+  { cat: "安慰與平安", jpRef: "イザヤ書 41章10節", jp: "恐れるな、私はあなたと共にいる。たじろぐな、私はあなたの神。", zhRef: "以賽亞書 41:10", zh: "你不要害怕，因為我與你同在；不要驚惶，因為我是你的神。",
+    grammar: [
+      { pt: "動詞辞書形＋な", desc: "（禁止形）不要……！直接且強有力的禁止命令（恐れるな＝不要怕）。" },
+      { pt: "〜と共に（ともに）", desc: "（書面語）和……一起、與……同在。" }
+    ]
+  },
+  { cat: "安慰與平安", jpRef: "ヨハネによる福音書 14章27節", jp: "私は、平和をあなたがたに残し、私の平和を与える。……心を騒がせるな。おびえるな。", zhRef: "約翰福音 14:27", zh: "我留下平安給你們；我將我的平安賜給你們……你們心裡不要憂愁，也不要膽怯。",
+    grammar: [
+      { pt: "騒がせる（使役形）", desc: "「騒ぐ（喧鬧、慌亂）」的使役形「騒がせる」，「心を騒がせる」意為「使心裡慌亂/憂愁」。" },
+      { pt: "動詞辞書形＋な", desc: "（禁止形）「おびえるな」＝不要膽怯、不要害怕。" }
+    ]
+  },
+  { cat: "安慰與平安", jpRef: "フィリピの信徒への手紙 4章6-7節", jp: "どんなことでも、思い煩うのはやめなさい。何事につけ、感謝を込めて祈りと願いをささげ……。", zhRef: "腓立比書 4:6-7", zh: "應當一無掛慮，只要凡事藉著禱告、祈求，和感謝，將你們所要的告訴神。",
+    grammar: [
+      { pt: "何事につけ（なにごとにつけ）", desc: "（慣用表現）無論在什麼事情上、凡事……。「〜につけ」表示「每當……、無論……」。" },
+      { pt: "〜のはやめなさい", desc: "（動作名詞化）停止做……。「思い煩う」意為「憂慮、煩惱」。" }
+    ]
+  },
+  { cat: "安慰與平安", jpRef: "詩編 46編2節", jp: "神は私たちの避け所、私たちの砦／苦難のとき、必ずそこにいまして助けてくださる。", zhRef: "詩篇 46:2 (和合本 46:1)", zh: "神是我們的避難所，是我們的力量，是我們在患難中隨時的幫助。",
+    grammar: [
+      { pt: "いまして", desc: "（尊敬語）「いる」的文語尊敬表現「います」的て形，意為「（神）在那裡」。" },
+      { pt: "必ず〜（副詞）", desc: "（副詞）必定、一定。搭配「〜てくださる」表達對神幫助的篤定。" }
+    ]
+  },
+  { cat: "安慰與平安", jpRef: "ペトロの手紙一 5章7節", jp: "思い煩いは、何もかも神にお任せしなさい。神が、あなたがたのことを心にかけていてくださるからです。", zhRef: "彼得前書 5:7", zh: "你們要將一切的憂慮卸給神，因為他顧念你們。",
+    grammar: [
+      { pt: "何もかも", desc: "（副詞・慣用）一切、全部、統統。" },
+      { pt: "お＋動詞ます形＋しなさい", desc: "（敬語命令）「お任せする」為「任せる（託付）」的謙讓/禮貌表現，意為「全心託付給神」。" },
+      { pt: "心にかける", desc: "（慣用句）掛念、關心、放在心上。" }
+    ]
+  },
+  { cat: "安慰與平安", jpRef: "マタイによる福音書 6章34節", jp: "だから、明日のことまで思い悩むな。明日のことは明日自らが思い悩む。", zhRef: "馬太福音 6:34", zh: "所以，不要為明天憂慮，因為明天自有明天的憂慮。",
+    grammar: [
+      { pt: "〜まで", desc: "（副助詞・極端舉例）連……都……、甚至連……。表示程度超出必要範圍。" },
+      { pt: "自ら（みずから）", desc: "（名詞・副詞）自己、親自、本身。" }
+    ]
+  },
+  { cat: "安慰與平安", jpRef: "ヨハネの黙示録 21章4節", jp: "彼らの目の涙をことごとく拭い取ってくださる。もはや死はなく、もはや悲しみも嘆きも労苦もない。", zhRef: "啟示錄 21:4", zh: "神要擦去他們一切的眼淚；不再有死亡，也不再有悲哀、哭號、疼痛。",
+    grammar: [
+      { pt: "ことごとく", desc: "（副詞・書面）全部、悉數、無一例外。" },
+      { pt: "もはや〜ない", desc: "（副詞・書面）已經不再……。「もう〜ない」的莊重書面說法。" }
+    ]
+  },
+
+  { cat: "信心與盼望", jpRef: "ヘブライ人への手紙 11章1節", jp: "信仰とは、望んでいる事柄を確信し、見えない事実を確認することです。", zhRef: "希伯來書 11:1", zh: "信就是所望之事的實底，是未見之事的確據。",
+    grammar: [
+      { pt: "〜とは〜ことだ", desc: "（定義句型）所謂的……就是……。用於下定義或解釋核心概念。" },
+      { pt: "動詞ます形（中止法）", desc: "「確信し、」為書面語的並列連接，相當於口語的「確信して、」。" }
+    ]
+  },
+  { cat: "信心與盼望", jpRef: "エレミヤ書 29章11節", jp: "私があなたがたについて立てている計画は、私自身が知っている。……それは平和の計画であり、将来と希望を与えるものだ。", zhRef: "耶利米書 29:11", zh: "我知道我向你們所懷的意念是賜平安的意念，不是降災禍的意念，要叫你們末後有指望。",
+    grammar: [
+      { pt: "〜について", desc: "（格助詞相當語）關於……、針對……。" },
+      { pt: "〜であり", desc: "（斷定中止）「〜であって」的書面語，連接前後兩個描述性子句。" }
+    ]
+  },
+  { cat: "信心與盼望", jpRef: "フィリピの信徒への手紙 4章13節", jp: "私を強くしてくださる方のお陰で、私にはすべてが可能です。", zhRef: "腓立比書 4:13", zh: "我靠著那加給我力量的，凡事都能做。",
+    grammar: [
+      { pt: "〜のお陰で（おかげで）", desc: "（正面原因）多虧了……、託……的福。用於表達感謝之情。" },
+      { pt: "い形容詞く＋する", desc: "（變化）「強い」→「強くする（使……變強壯）」。" }
+    ]
+  },
+  { cat: "信心與盼望", jpRef: "ローマの信徒への手紙 8章28節", jp: "神を愛する者たち、つまり、ご計画に従って召された者たちには、万事が益となるように共に働くということを、私たちは知っています。", zhRef: "羅馬書 8:28", zh: "我們曉得萬事都互相效力，叫愛神的人得益處，就是按他旨意被召的人。",
+    grammar: [
+      { pt: "〜に従って", desc: "（基準・遵從）遵照……、按照……。「ご計画に従って」即「按照神的計畫」。" },
+      { pt: "〜ように", desc: "（目的・結果）為了使……、以至於……。" }
+    ]
+  },
+  { cat: "信心與盼望", jpRef: "マルコによる福音書 9章23節", jp: "『できれば』と言うか。信じる者には何でもできる。", zhRef: "馬可福音 9:23", zh: "你若能信，在信的人，凡事都能。",
+    grammar: [
+      { pt: "疑問詞＋でも", desc: "（全面肯定）「何でも」＝無論什麼事、凡事。" },
+      { pt: "〜には", desc: "（對於……而言）表示能力的歸屬對象，「信じる者には」意為「對於相信的人來說」。" }
+    ]
+  },
+  { cat: "信心與盼望", jpRef: "マタイによる福音書 7章7節", jp: "求めなさい。そうすれば、与えられる。探しなさい。そうすれば、見つかる。門をたたきなさい。そうすれば、開かれる。", zhRef: "馬太福音 7:7", zh: "你們祈求，就給你們；尋找，就尋見；叩門，就給你們開門。",
+    grammar: [
+      { pt: "そうすれば", desc: "（接續詞）那樣做的話、這樣一來……。承接前句的行動，引出必然結果。" },
+      { pt: "与えられる / 開かれる", desc: "（被動形）「与える（賜予）」「開く（打開）」的被動形，表示從神而來的回應。" }
+    ]
+  },
+  { cat: "信心與盼望", jpRef: "イザヤ書 40章31節", jp: "主に望みをおく人は新たな力を得／鷲のように翼を張って上る。", zhRef: "以賽亞書 40:31", zh: "但那等候耶和華的必從新得力。他們必如鷹展翅上騰。",
+    grammar: [
+      { pt: "〜に望みをおく", desc: "（慣用句）寄望於……、將盼望放在……之上。" },
+      { pt: "得（え）", desc: "（書面中止）「得る（獲得）」的ます形中止，連接後面的動作。" }
+    ]
+  },
+  { cat: "信心與盼望", jpRef: "ローマの信徒への手紙 15章13節", jp: "希望の源である神が、信仰によって得られるあらゆる喜びと平和とであなたがたを満たし……。", zhRef: "羅馬書 15:13", zh: "但願使人有盼望的神，因信將諸般的喜樂、平安充滿你們的心。",
+    grammar: [
+      { pt: "あらゆる＋名詞", desc: "（連體詞）所有的、一切的、各種各樣的。" },
+      { pt: "〜で〜を満たす", desc: "（動詞搭配）用……充滿……。此處「とで」將「喜樂與平安」並列作為充滿的內容。" }
+    ]
+  },
+  { cat: "信心與盼望", jpRef: "詩編 119編105節", jp: "あなたの御言葉は、私の道の光／私の歩みを照らす灯。", zhRef: "詩篇 119:105", zh: "你的話是我腳前的燈，是我路上的光。",
+    grammar: [
+      { pt: "御言葉（みことば）", desc: "（敬語詞彙）接頭詞「御（み）」加在神聖事物前，專指「神的話語、聖言」。" },
+      { pt: "歩み（あゆみ）", desc: "（動詞轉名詞）動詞「歩む」的ます形作名詞用，意為「腳步、人生歷程」。" }
+    ]
+  },
+  { cat: "信心與盼望", jpRef: "ヨシュア記 1章9節", jp: "強く雄々しくあれ。うろたえるな。おののくな。あなたがどこに行っても、あなたの神、主は共におられる。", zhRef: "約書亞記 1:9", zh: "你當剛強壯膽！不要懼怕，也不要驚惶；因為你無論往哪裡去，耶和華你的神必與你同在。",
+    grammar: [
+      { pt: "〜くあれ", desc: "（文語命令）「強くあれ」＝「強くありなさい（要剛強）」，充滿莊嚴號召力的古雅命令形。" },
+      { pt: "疑問詞＋〜ても", desc: "（全面讓步）「どこに行っても」＝無論走到哪裡。" }
+    ]
+  },
+
+  { cat: "智慧與人生指引", jpRef: "箴言 3章5-6節", jp: "心を尽くして主に信頼せよ／自分の分別に頼るな。常に主を覚えてあなたの道を歩け／そうすれば、主はあなたの道筋をまっすぐにしてくださる。", zhRef: "箴言 3:5-6", zh: "你要專心仰賴耶和華，不可倚靠自己的聰明，在你一切所行的事上都要認定他，他必指引你的路。",
+    grammar: [
+      { pt: "〜を尽くして", desc: "（慣用句）竭盡……、全心全意。「心を尽くして」即「盡心」。" },
+      { pt: "信頼せよ / 歩け", desc: "（命令形）サ變動詞「信頼する」的文語命令形為「信頼せよ」；五段動詞「歩く」的命令形為「歩け」。" }
+    ]
+  },
+  { cat: "智慧與人生指引", jpRef: "箴言 9章10節", jp: "主を畏れることは知恵の初め／聖なる方を知ることは悟りである。", zhRef: "箴言 9:10", zh: "敬畏耶和華是智慧的開端；認識至聖者便是聰明。",
+    grammar: [
+      { pt: "〜ことは〜である", desc: "（名詞化主語）做……這件事就是……。用於闡述真理或格言。" },
+      { pt: "聖なる（せいなる）", desc: "（連體詞）神聖的、至聖的（比「神聖な」更具宗教莊嚴感）。" }
+    ]
+  },
+  { cat: "智慧與人生指引", jpRef: "箴言 4章23節", jp: "何を見守るよりも、自分の心を見守れ／そこに命の源がある。", zhRef: "箴言 4:23", zh: "你要保守你心，勝過保守一切，因為一生的果效是由心發出。",
+    grammar: [
+      { pt: "疑問詞＋〜よりも", desc: "（最高級比較）比起任何……都更……。表示在所有事物中「保守心」最為優先。" },
+      { pt: "見守れ（命令形）", desc: "五段動詞「見守る（守護、看顧）」的命令形。" }
+    ]
+  },
+  { cat: "智慧與人生指引", jpRef: "コヘレトの言葉 3章1節", jp: "何事にも時があり／天の下の出来事にはすべて定められた時がある。", zhRef: "傳道書 3:1", zh: "凡事都有定期，天下萬務都有定時。",
+    grammar: [
+      { pt: "何事にも", desc: "（全面涵蓋）對於任何事情都……。" },
+      { pt: "定められた（被動形）", desc: "「定める（決定、規定）」的被動過去式，作連體修飾「被定下來的（時間）」。" }
+    ]
+  },
+  { cat: "智慧與人生指引", jpRef: "マタイによる福音書 6章33節", jp: "何よりもまず、神の国と神の義を求めなさい。そうすれば、これらのものはみな加えて与えられる。", zhRef: "馬太福音 6:33", zh: "你們要先求他的國和他的義，這些東西都要加給你們了。",
+    grammar: [
+      { pt: "何よりもまず", desc: "（慣用副詞）首要的是、比什麼都優先。" },
+      { pt: "加えて（くわえて）", desc: "（副詞用法）再加上、額外地（源自動詞「加える」）。" }
+    ]
+  },
+  { cat: "智慧與人生指引", jpRef: "ローマの信徒への手紙 12章2節", jp: "この世に倣ってはなりません。むしろ、心を新たにして自分を変えていただき……。", zhRef: "羅馬書 12:2", zh: "不要效法這個世界，只要心意更新而變化。",
+    grammar: [
+      { pt: "〜てはならない", desc: "（禁止・義務）不可以……、不可……（比「〜てはいけない」更具道德或規範約束力）。" },
+      { pt: "むしろ", desc: "（副詞）與其……不如、相反地、倒是。" },
+      { pt: "〜ていただく", desc: "（謙讓語）請（神）為我們……。「変えていただく」指蒙神更新改變。" }
+    ]
+  },
+  { cat: "智慧與人生指引", jpRef: "ミカ書 6章8節", jp: "主があなたに求めておられることは何か。ただ、正義を行い、慈しみを愛し、へりくだってあなたの神と共に歩むことではないか。", zhRef: "彌迦書 6:8", zh: "世人哪，耶和華已指示你何為善。他向你所要的是什麼呢？只要你行公義，好憐憫，存謙卑的心，與你的神同行。",
+    grammar: [
+      { pt: "〜ではないか", desc: "（反問・確認）難道不是……嗎？用於引發讀者共鳴與思考。" },
+      { pt: "へりくだって", desc: "（動詞て形）源自動詞「謙る（へりくだる）」，意為「謙卑地、放下身段」。" }
+    ]
+  },
+  { cat: "智慧與人生指引", jpRef: "加拉太書 6:9（ガラテヤの信徒への手紙 6章9節）", jp: "たゆまず善を行いましょう。飽きずに励んでいれば、時が来て、実を刈り取ることになります。", zhRef: "加拉太書 6:9", zh: "我們行善，不可喪志；若不灰心，到了時候就要收成。",
+    grammar: [
+      { pt: "動詞ない形＋ずに", desc: "（附帶狀態否定）不……而……。「たゆまず（不懈怠地）」「飽きずに（不厭倦地）」。" },
+      { pt: "〜ことになる", desc: "（客觀結果）最終會……、自然就會達到……的結果。" }
+    ]
+  },
+  { cat: "智慧與人生指引", jpRef: "マタイによる福音書 5章14節", jp: "あなたがたは世の光である。山の上にある町は、隠れることができない。", zhRef: "馬太福音 5:14", zh: "你們是世上的光。城造在山上是不能隱藏的。",
+    grammar: [
+      { pt: "動詞辞書形＋ことができる", desc: "（可能表現）能夠……、可以……（否定為「〜ことができない」，即不能隱藏）。" }
+    ]
+  },
+  { cat: "智慧與人生指引", jpRef: "箴言 16章9節", jp: "人は心に自分の道を計画する／しかし、その歩みを確かなものにするのは主である。", zhRef: "箴言 16:9", zh: "人心籌算自己的道路；惟耶和華指引他的腳步。",
+    grammar: [
+      { pt: "な形容詞＋ものにする", desc: "（轉化為某種性質）「確かなものにする」意為「使之變得確實、穩固」。" },
+      { pt: "〜のは〜である", desc: "（強調主語）真正使腳步穩固的「正是主」。" }
+    ]
+  },
+
+  { cat: "喜樂、感恩與祝福", jpRef: "テサロニケの信徒への手紙一 5章16-18節", jp: "いつも喜んでいなさい。絶えず祈りなさい。どんなことにも感謝しなさい。", zhRef: "帖撒羅尼迦前書 5:16-18", zh: "要常常喜樂，不住地禱告，凡事謝恩。",
+    grammar: [
+      { pt: "絶えず（たえず）", desc: "（副詞）不斷地、持續地、不間斷地。" },
+      { pt: "どんな＋名詞＋にも", desc: "（全面涵蓋）「どんなことにも」＝無論在任何事情上。" }
+    ]
+  },
+  { cat: "喜樂、感恩與祝福", jpRef: "民数記 6章24-26節", jp: "主があなたを祝福し、あなたを守られるように。主が御顔をあなたに向けて照らし、あなたに恵みを与えられるように。", zhRef: "民數記 6:24-26", zh: "願耶和華賜福給你，保護你。願耶和華使他的臉光照你，賜恩給你。",
+    grammar: [
+      { pt: "〜ように（句末祈願）", desc: "（祈願表現）但願……、祈求……（句尾省略了「祈ります」）。" },
+      { pt: "守られる / 与えられる", desc: "（尊敬語）此處並非被動，而是對神動作的尊敬表現（願主保護你、賜恩給你）。" }
+    ]
+  },
+  { cat: "喜樂、感恩與祝福", jpRef: "詩編 118編24節", jp: "今日こそ主が造られた日／私たちは今日を喜び楽しもう。", zhRef: "詩篇 118:24", zh: "這是耶和華所定的日子，我們在其中要高興歡喜！",
+    grammar: [
+      { pt: "〜こそ", desc: "（強調助詞）正是……、唯有……。「今日こそ」＝「正是今天」。" },
+      { pt: "動詞意向形（楽しもう）", desc: "「楽しむ」的意向形，表示集體的號召與決心（讓我們一起歡喜快樂吧！）。" }
+    ]
+  },
+  { cat: "喜樂、感恩與祝福", jpRef: "ネヘミヤ記 8章10節", jp: "主を喜ぶことこそ、あなたがたの力の源である。", zhRef: "尼希米記 8:10", zh: "因靠耶和華而得的喜樂是你們的力量。",
+    grammar: [
+      { pt: "〜ことこそ", desc: "（名詞化＋強調）正是「因主而喜樂這件事」，才是你們力量的泉源。" }
+    ]
+  },
+  { cat: "喜樂、感恩與祝福", jpRef: "使徒言行録 20章35節", jp: "受けるよりは与える方が幸いである。", zhRef: "使徒行傳 20:35", zh: "施比受更為有福。",
+    grammar: [
+      { pt: "AよりはB方が〜", desc: "（比較句型）與其 A，不如 B 更……。「受ける（接受）」與「与える（給予）」形成對比。" }
+    ]
+  },
+  { cat: "喜樂、感恩與祝福", jpRef: "ガラテヤの信徒への手紙 5章22-23節", jp: "これに対して、霊の結ぶ実は愛であり、喜び、平和、寛容、親切、善意、誠実、柔和、節制です。", zhRef: "加拉太書 5:22-23", zh: "聖靈所結的果子，就是仁愛、喜樂、和平、忍耐、恩慈、良善、信實、溫柔、節制。",
+    grammar: [
+      { pt: "これに対して", desc: "（接續表現）與此相對地、相反地。用來引出與前文（情慾之事）對立的聖靈果子。" },
+      { pt: "〜であり、〜", desc: "（列舉中止）是……，以及……（書面並列）。" }
+    ]
+  },
+  { cat: "喜樂、感恩與祝福", jpRef: "ヨハネによる福音書 1章1節", jp: "初めに言があった。言は神と共にあった。言は神であった。", zhRef: "約翰福音 1:1", zh: "太初有道，道與神同在，道就是神。",
+    grammar: [
+      { pt: "言（ことば）", desc: "（譯本特色）《聖書協会共同訳》特將希臘文 Logos（道）統一譯為漢字「言」，以區別日常言語。" },
+      { pt: "〜であった", desc: "（過去斷定）「〜だった」的莊重書面過去式。" }
+    ]
+  },
+  { cat: "喜樂、感恩與祝福", jpRef: "ヨハネによる福音書 8章32節", jp: "そうすれば、真理を知り、真理はあなたがたを自由にする。", zhRef: "約翰福音 8:32", zh: "你們必曉得真理，真理必叫你們得以自由。",
+    grammar: [
+      { pt: "な形容詞＋にする", desc: "（使成變化）「自由な」→「自由にする（使……獲得自由）」。" }
+    ]
+  },
+  { cat: "喜樂、感恩與祝福", jpRef: "創世記 1章1節", jp: "初めに神は天地を創造された。", zhRef: "創世記 1:1", zh: "起初，神創造天地。",
+    grammar: [
+      { pt: "〜された（尊敬語）", desc: "サ變動詞「創造する」的尊敬過去式，表達對造物主的崇敬。" }
+    ]
+  },
+  { cat: "喜樂、感恩與祝福", jpRef: "詩編 150編6節", jp: "息あるものはすべて、主を賛美せよ。ハレルヤ。", zhRef: "詩篇 150:6", zh: "凡有氣息的都要讚美耶和華！你們要讚美耶和華！",
+    grammar: [
+      { pt: "〜はすべて", desc: "（全面總括）「息あるものはすべて」＝凡是有氣息的一切受造物。" },
+      { pt: "賛美せよ（命令形）", desc: "サ變動詞「賛美する」的文語命令形，充滿詩篇讚美的高昂氣勢。" }
+    ]
+  }
+];
+
+let filteredList = [...verses];
+let currentIndex = 0;
+let showGrammar = true;
+
+function init() {
+  const now = new Date();
+  const options = { year: 'numeric', month: 'long', day: 'numeric', weekday: 'long' };
+  document.getElementById('todayDate').textContent = now.toLocaleDateString('zh-Hant', options);
+  setTodayVerse();
+}
+
+function getDayOfYear() {
+  const now = new Date();
+  const start = new Date(now.getFullYear(), 0, 0);
+  const diff = now - start;
+  return Math.floor(diff / (1000 * 60 * 60 * 24));
+}
+
+function setTodayVerse() {
+  document.getElementById('categoryFilter').value = 'all';
+  filteredList = [...verses];
+  currentIndex = getDayOfYear() % filteredList.length;
+  renderVerse();
+}
+
+function filterVerses() {
+  const cat = document.getElementById('categoryFilter').value;
+  filteredList = cat === 'all' ? [...verses] : verses.filter(v => v.cat === cat);
+  currentIndex = 0;
+  renderVerse();
+}
+
+function randomVerse() {
+  if (filteredList.length <= 1) return;
+  let next;
+  do {
+    next = Math.floor(Math.random() * filteredList.length);
+  } while (next === currentIndex);
+  currentIndex = next;
+  renderVerse();
+}
+
+function prevVerse() {
+  currentIndex = (currentIndex - 1 + filteredList.length) % filteredList.length;
+  renderVerse();
+}
+
+function nextVerse() {
+  currentIndex = (currentIndex + 1) % filteredList.length;
+  renderVerse();
+}
+
+function toggleGrammar() {
+  showGrammar = !showGrammar;
+  const box = document.getElementById('grammarBox');
+  const btn = document.getElementById('grammarToggleBtn');
+  if (showGrammar) {
+    box.classList.remove('hidden');
+    btn.textContent = '隱藏文法';
+  } else {
+    box.classList.add('hidden');
+    btn.textContent = '顯示文法';
+  }
+}
+
+function renderVerse() {
+  const v = filteredList[currentIndex];
+  document.getElementById('catTag').textContent = v.cat;
+  document.getElementById('jpText').textContent = v.jp;
+  document.getElementById('jpRef').textContent = `— ${v.jpRef}（聖書協会共同訳）`;
+  document.getElementById('zhText').textContent = v.zh;
+  document.getElementById('zhRef').textContent = v.zhRef;
+  document.getElementById('counter').textContent = `${currentIndex + 1} / ${filteredList.length}`;
+
+  const gContainer = document.getElementById('grammarContent');
+  gContainer.innerHTML = v.grammar.map(g =>
+    `<div class="grammar-item"><span class="grammar-point">${g.pt}</span>${g.desc}</div>`
+  ).join('');
+
+  loadNote();
+}
+
+function copyVerse() {
+  const v = filteredList[currentIndex];
+  const gText = v.grammar.map(g => `・${g.pt}：${g.desc}`).join('\n');
+  const text = `${v.jp}\n（${v.jpRef} 聖書協会共同訳）\n\n${v.zh}\n（${v.zhRef}）\n\n【N3文法解析】\n${gText}`;
+  navigator.clipboard.writeText(text).then(() => {
+    const btn = document.getElementById('copyBtn');
+    btn.textContent = '已複製！';
+    setTimeout(() => btn.textContent = '複製經文', 1500);
+  });
+}
+
+function getNoteKey() {
+  return 'devotional_note_' + filteredList[currentIndex].zhRef;
+}
+
+function saveNote() {
+  const val = document.getElementById('noteInput').value;
+  localStorage.setItem(getNoteKey(), val);
+  const status = document.getElementById('saveStatus');
+  status.textContent = '已儲存 ✓';
+  setTimeout(() => status.textContent = '自動儲存於本機', 1500);
+}
+
+function loadNote() {
+  const saved = localStorage.getItem(getNoteKey()) || '';
+  document.getElementById('noteInput').value = saved;
+}
+
+init();
+</script>
+</body>
+</html>
